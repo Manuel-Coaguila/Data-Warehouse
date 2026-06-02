@@ -1,0 +1,34 @@
+data_warehouse/
+│── core_design/
+│   ├── database/
+│   ├── schemas/
+│   ├── tables/
+│   │   ├── bronze/
+│   │   ├── silver/
+│   │   ├── gold/
+│   │   └── metabase/
+│   ├── views/
+│   ├── procedures/
+│   ├── functions/
+│   ├── indexes/
+│   ├── triggers/
+│   ├── sequences/
+│   └── security/
+│
+│── projects/
+│   ├── proyecto_1/
+│   │   ├── tables/
+│   │   │   ├── bronze/
+│   │   │   ├── silver/
+│   │   │   ├── gold/
+│   │   │   └── metabase/
+│   │   ├── views/
+│   │   ├── procedures/
+│   │   ├── functions/
+│   │   ├── indexes/
+│   │   ├── triggers/
+│   │   ├── sequences/
+│   │   └── security/
+│   └── proyecto_2/
+│       └── ...
+

@@ -1,0 +1,6 @@
+# Desde tu carpeta actual (Proyecto_Tesis/data_warehouse)
+mkdir -p core_design/{database,schemas,tables/{bronze,silver,gold,metabase},views,procedures,functions,indexes,triggers,sequences,security}
+
+mkdir -p projects/proyecto_1/{tables/{bronze,silver,gold,metabase},views,procedures,functions,indexes,triggers,sequences,security}
+mkdir -p projects/proyecto_2/{tables/{bronze,silver,gold,metabase},views,procedures,functions,indexes,triggers,sequences,security}
+
