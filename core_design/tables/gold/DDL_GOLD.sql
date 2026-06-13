@@ -27,32 +27,69 @@ is_month_start BIT NOT NULL,
 is_month_end BIT NOT NULL
 );
 
-SELECT
-CAST(FORMAT(GETDATE(),'yyyyMMdd') AS INT) AS date_id,
-CAST(GETDATE() AS DATE) AS full_date,
+DECLARE @start_date DATE = CAST('2026-06-10' AS DATE);
+DECLARE @end_date DATE = CAST(GETDATE() AS DATE);
 
-YEAR(GETDATE()) AS year,
-MONTH(GETDATE()) AS month,
-DAY(GETDATE()) AS day,
 
-DATENAME(MONTH,GETDATE()) AS month_name,
-DATENAME(WEEKDAY,GETDATE()) AS day_name,
+WHILE @start_date <= @end_date
+BEGIN
 
-DATEPART(QUARTER,GETDATE()) AS quarter,
-'Q'+CAST(DATEPART(QUARTER,GETDATE()) AS VARCHAR) AS quarter_name,
 
-DATEPART(WEEK,GETDATE()) AS week_of_year,
-DATEPART(ISO_WEEK,GETDATE()) AS iso_week,
+    INSERT INTO gold.dim_date
+    SELECT
+        CAST(FORMAT(@start_date,'yyyyMMdd') AS INT),
+        CAST(@start_date AS DATE),
+        YEAR(@start_date),
+        MONTH(@start_date),
+        DAY(@start_date),
+        DATENAME(MONTH,@start_date),
+        DATENAME(DAY,@start_date),
+        DATEPART(QUARTER,@start_date),
+        CONCAT('Q',DATEPART(QUARTER,@start_date)),
+        DATEPART(WEEK,@start_date) AS week_of_year,
+        DATEPART(ISO_WEEK,@start_date) AS iso_week,
+        DATEPART(DAYOFYEAR,@start_date) AS day_of_year,
+        YEAR(@start_date)*100+MONTH(@start_date) AS year_month_id,
+        YEAR(@start_date)*100+DATEPART(QUARTER,@start_date) AS year_quarter_id,
+        YEAR(@start_date)*100+DATEPART(WEEK,@start_date) AS year_week_id,
+        DATENAME(MONTH,@start_date)+' '+CAST(YEAR(@start_date) AS VARCHAR) AS month_year,
+        CASE WHEN DATEPART(WEEKDAY,@start_date) IN (1,7) THEN 1 ELSE 0 END AS is_weekend,
+        CASE WHEN DAY(@start_date)=1 THEN 1 ELSE 0 END AS is_month_start,
+        CASE WHEN @start_date=EOMONTH(@start_date) THEN 1 ELSE 0 END AS is_month_end;
 
-DATEPART(DAYOFYEAR,GETDATE()) AS day_of_year,
 
-YEAR(GETDATE())*100+MONTH(GETDATE()) AS year_month_id,
-YEAR(GETDATE())*100+DATEPART(QUARTER,GETDATE()) AS year_quarter_id,
-YEAR(GETDATE())*100+DATEPART(WEEK,GETDATE()) AS year_week_id,
+    SET @start_date = DATEADD(DAY,1,@start_date);
 
-DATENAME(MONTH,GETDATE())+' '+CAST(YEAR(GETDATE()) AS VARCHAR) AS month_year,
+END;
 
-CASE WHEN DATEPART(WEEKDAY,GETDATE()) IN (1,7) THEN 1 ELSE 0 END AS is_weekend,
+--SELECT * FROM gold.dim_date
 
-CASE WHEN DAY(GETDATE())=1 THEN 1 ELSE 0 END AS is_month_start,
-CASE WHEN GETDATE()=EOMONTH(GETDATE()) THEN 1 ELSE 0 END AS is_month_end
+-- SELECT
+-- CAST(FORMAT(@start_date,'yyyyMMdd') AS INT) AS date_id,
+-- CAST(@start_date AS DATE) AS full_date,
+
+-- YEAR(@start_date) AS year,
+-- MONTH(@start_date) AS month,
+-- DAY(@start_date) AS day,
+
+-- DATENAME(MONTH,@start_date) AS month_name,
+-- DATENAME(WEEKDAY,@start_date) AS day_name,
+
+-- DATEPART(QUARTER,@start_date) AS quarter,
+-- 'Q'+CAST(DATEPART(QUARTER,@start_date) AS VARCHAR) AS quarter_name,
+
+-- DATEPART(WEEK,@start_date) AS week_of_year,
+-- DATEPART(ISO_WEEK,@start_date) AS iso_week,
+
+-- DATEPART(DAYOFYEAR,@start_date) AS day_of_year,
+
+-- YEAR(@start_date)*100+MONTH(@start_date) AS year_month_id,
+-- YEAR(@start_date)*100+DATEPART(QUARTER,@start_date) AS year_quarter_id,
+-- YEAR(@start_date)*100+DATEPART(WEEK,@start_date) AS year_week_id,
+
+-- DATENAME(MONTH,@start_date)+' '+CAST(YEAR(@start_date) AS VARCHAR) AS month_year,
+
+-- CASE WHEN DATEPART(WEEKDAY,@start_date) IN (1,7) THEN 1 ELSE 0 END AS is_weekend,
+
+-- CASE WHEN DAY(@start_date)=1 THEN 1 ELSE 0 END AS is_month_start,
+-- CASE WHEN @start_date=EOMONTH(@start_date) THEN 1 ELSE 0 END AS is_month_end

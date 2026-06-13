@@ -50,6 +50,7 @@ CREATE TABLE meta.tbl_data_dictionary (
     column_description VARCHAR(250) NOT NULL,
     activo_flag BIT NOT NULL,
     observacion VARCHAR(250) NULL,
+    create_date DATETIME NOT NULL,
     create_user VARCHAR(20) NOT NULL,
     update_date DATETIME NULL,
     update_user VARCHAR(20) NULL
@@ -76,6 +77,7 @@ CREATE TABLE meta.tbl_etl_execution_log (
     error_message VARCHAR(250) NULL,
     activo_flag BIT NOT NULL,
     observacion VARCHAR(250) NULL,
+    create_date DATETIME NOT NULL,
     create_user VARCHAR(20) NOT NULL,
     update_date DATETIME NULL,
     update_user VARCHAR(20) NULL

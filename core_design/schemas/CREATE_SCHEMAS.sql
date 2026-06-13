@@ -39,3 +39,9 @@ IF NOT EXISTS (SELECT 1 FROM sys.schemas WHERE name = 'meta')
 BEGIN
     EXEC('CREATE SCHEMA meta');
 END
+
+
+IF NOT EXISTS (SELECT 1 FROM sys.schemas WHERE name = 'log')
+BEGIN
+    EXEC('CREATE SCHEMA log');
+END
