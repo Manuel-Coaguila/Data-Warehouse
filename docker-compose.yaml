@@ -1,0 +1,24 @@
+services:
+  mssql_2019:
+    image: mcr.microsoft.com/mssql/server:2019-CU21-ubuntu-20.04
+    container_name: sql_server_2019
+    restart: unless-stopped
+    ports:
+      - "1433:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Express"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+      - ./scripts_sql:/opt/mssql/scripts_sql   # 👈 carpeta compartida dentro del proyecto SQL
+    networks:
+      - tesis-net
+
+volumes:
+  sqlserver_data:
+
+networks:
+  tesis-net:
+    external: true
+
